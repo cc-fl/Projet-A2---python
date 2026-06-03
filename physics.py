@@ -1,5 +1,5 @@
 from math import *
-from constante import *
+from constantes import *
 
 class Vector: #Création de la classe vecteur pour situer les vecteurs vitesse dans le plan
     def __init__(self, x=0.0, y=0.0):
@@ -20,7 +20,7 @@ class Speed_vector(Vector):
         self.vx = vx
         self.vy = vy
 
-    def set_vx(self, vx): #ON met en place les setters
+    def set_vx(self, vx): #ON met en place plusieurs setters
         self.vx = vx
 
     def set_vy(self, vy):
@@ -42,10 +42,10 @@ class Speed_vector(Vector):
     def __str__(self):
         return f'({self.vx},{self.vy})'
 
-    def update_physics(self, angle_control, go_up, dt):
+    def update_physics(self, angle_control, go_up, dt, accel):
         if go_up == True:
-            self.set_vx(self.vx + (ACCEL*cos(angle_control) * dt))
-            self.set_vy(self.vy + (ACCEL*sin(angle_control) * dt))
+            self.set_vx(self.vx + (accel*cos(angle_control) * dt))
+            self.set_vy(self.vy + (accel*sin(angle_control) * dt))
 
         self.limit_speed(MAX_SPEED)
 
@@ -63,4 +63,4 @@ class Speed_vector(Vector):
 def lerp_angle(a, b, t : float): #Application de l'algorithme dans la classe
     delta_brut = b - a
     delta = ((delta_brut + pi) % (2*pi) )-pi
-    return a + t *delta
+    return a + t * delta
