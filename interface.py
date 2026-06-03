@@ -101,24 +101,18 @@ def main():
 
         # Dessin des rectangles
         for i, (xc, yc, w, h, theta) in enumerate(zip(xc_liste, yc_liste, w_liste, h_liste, theta_liste_mod)):
-
             # COLLISION EN MONDE (IMPORTANT)
+            xc_px, yc_px = world_to_screen(xc, yc, PIXELS_PAR_METRE, HEIGHT)
             if is_inside_R.is_inside_rotated_rectangle(
-                x, y,
-                xc, yc,
-                w, h,
+                x,y,
+                xc_px,
+                yc_px,
+                w * PIXELS_PAR_METRE,
+                h * PIXELS_PAR_METRE,
                 -theta
             ):
-                vx, vy = reflect_velocity(
-                    x, y, vx, vy,
-                    xc, yc,
-                    w, h,
-                    -theta,
-                    forme="rectangle"
-                )
-
-            # DRAW (pixels uniquement ici)
-            xc_px, yc_px = world_to_screen(xc, yc, PIXELS_PAR_METRE, HEIGHT)
+                print('bitch')
+            # DRAW (pixels uniquement ici
 
             points = is_inside_R.get_rotated_rectangle_points(
                 xc_px,
@@ -142,11 +136,10 @@ def main():
             r_px = r * PIXELS_PAR_METRE
 
             if is_inside_circle(x, y, xf_px, yf_px, r_px):
-                vx, vy = reflect_velocity(x, y, vx, vy, xf_px, yf_px, rayon = r_px, forme = "cercle")
+                print('pute')
 
 
             pygame.draw.circle(screen, (0, 0, 255), (x_cercle, y_cercle), r_cercle, 3)
-
         pygame.display.flip()                      # Mise à jour de l'affichage
 
     pygame.quit()
